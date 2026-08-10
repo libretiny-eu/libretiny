@@ -59,7 +59,7 @@ void attachInterruptParam(pin_size_t interruptNumber, voidFuncPtrParam callback,
 			event = IRQ_RISE;
 			break;
 		case CHANGE:
-#if LT_RTL8720C
+#if LT_RTL8720C || LT_RTL8720D
 			event = IRQ_FALL_RISE;
 // Prevents Change interrupt errors on RTL8710B chips.
 #elif LT_RTL8710B
