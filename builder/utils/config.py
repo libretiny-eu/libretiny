@@ -88,7 +88,7 @@ def env_get_config(env: Environment, key: str, header: str = None):
                 value = int(value, 0)
             return value
 
-    config: dict = env["CONFIG"]
+    config: dict = env.get("CONFIG")
     if not config:
         return None
     value = config.get(key, None)
