@@ -44,6 +44,8 @@ queue.AppendPublic(
         "LN882H",
         ("PLATFORM_LN882H", "1"),
         ("MBEDTLS_CONFIG_FILE", r"\"mbedtls_config.h\""),
+        # entropy from the hardware TRNG (mbedtls_hardware_poll() in base/api/lt_utils.c)
+        "MBEDTLS_ENTROPY_HARDWARE_ALT",
     ],
     ASFLAGS=[
         "-mcpu=cortex-m4",

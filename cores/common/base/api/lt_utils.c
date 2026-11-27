@@ -2,7 +2,7 @@
 
 #include "lt_utils.h"
 
-void lt_rand_bytes(uint8_t *buf, size_t len) {
+__attribute__((weak)) void lt_rand_bytes(uint8_t *buf, size_t len) {
 	int *data = (int *)buf;
 	size_t i;
 	for (i = 0; len >= sizeof(int); len -= sizeof(int)) {
