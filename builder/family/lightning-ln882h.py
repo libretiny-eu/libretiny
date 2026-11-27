@@ -101,7 +101,7 @@ queue.AddLibrary(
     base_dir="$SDK_DIR",
     srcs=[
         # MCU
-        "+<mcu/ln882h/system_ln882h.c>"
+        "+<mcu/ln882h/system_ln882h.c>",
         # Hal
         "+<mcu/driver_ln882h/hal/*.c>",
         # FreeRTOS
