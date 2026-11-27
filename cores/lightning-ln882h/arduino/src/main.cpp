@@ -12,6 +12,22 @@ extern void cal_temp_app_task_entry();
 static OS_Thread_t g_mainTask_thread;
 static OS_Thread_t g_temp_cal_thread;
 
+void lt_init_arduino() {
+	// Every AFIO-capable pin (PA00..PA12, PB03..PB09) can carry any of the 12 PWM outputs.
+	// Board definitions cannot express a PWM role without a fixed channel number, so the pins
+	// are marked here.
+	for (uint32_t i = 0; i < PINS_COUNT; i++) {
+		PinInfo *pin = &lt_arduino_pin_info_list[i];
+		if (pin->gpio <= PA_12 || (pin->gpio >= PB_3 && pin->gpio <= PB_9))
+			pin->supported |= PIN_PWM;
+	}
+
+#if LT_AUTO_DOWNLOAD_REBOOT && LT_ARD_HAS_SERIAL && LT_HW_UART0
+	// initialize auto-download-reboot parser
+	Serial0.begin(115200);
+#endif
+}
+
 bool startMainTask() {
 	OS_Status ret = OS_ThreadCreate(
 		&g_mainTask_thread,

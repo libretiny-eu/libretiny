@@ -49,10 +49,3 @@ void lt_init_family() {
 										CLK_G_UART1 | CLK_G_UART2 | CLK_G_WDT | CLK_G_TIM1 | CLK_G_TIM2 | CLK_G_MAC |
 	CLK_G_DMA | CLK_G_RF | CLK_G_ADV_TIMER| CLK_G_TRNG);*/
 }
-
-void lt_init_arduino() {
-#if LT_AUTO_DOWNLOAD_REBOOT && LT_ARD_HAS_SERIAL && LT_HW_UART0
-	// initialize auto-download-reboot parser
-	Serial0.begin(115200);
-#endif
-}

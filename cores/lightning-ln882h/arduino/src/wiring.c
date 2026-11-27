@@ -55,6 +55,10 @@ void pinRemoveMode(PinInfo *pin, uint32_t mask) {
 	PinData *data	   = pinData(pin);
 	uint32_t base	   = GPIO_GET_BASE(pin->gpio);
 	gpio_pin_t gpioPin = GPIO_GET_PIN(pin->gpio);
+	if ((mask & PIN_PWM) && (pin->enabled & PIN_PWM)) {
+		pwmRelease(pin, data);
+		pinDisable(pin, PIN_PWM);
+	}
 	// IRQ before GPIO: it must not depend on data->gpio, which is freed below
 	if ((mask & PIN_IRQ) && (pin->enabled & PIN_IRQ)) {
 		data->irqHandler = NULL;
