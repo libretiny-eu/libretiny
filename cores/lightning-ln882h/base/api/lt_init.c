@@ -5,6 +5,7 @@
 
 extern uint8_t uart_print_port;
 extern Serial_t m_LogSerial;
+extern void ln_adc_init(void);
 
 static void lt_init_log(void) {
 	// default LT print port
@@ -30,6 +31,9 @@ void lt_init_family() {
 	lt_init_log();
 
 	cm_backtrace_init("LibreTiny - LN882H", "HW_V1.0", "SW_V1.0");
+
+	// ADC lock, shared by analogRead() and the temperature-calibration task (needs the heap)
+	ln_adc_init();
 
 	if (NVDS_ERR_OK != ln_nvds_init(FLASH_LN_NVDS_OFFSET)) {
 		LT_E("NVDS init failed!");
