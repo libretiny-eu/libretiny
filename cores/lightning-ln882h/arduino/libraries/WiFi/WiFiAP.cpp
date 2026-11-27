@@ -3,7 +3,6 @@
 #include "WiFiPrivate.h"
 
 static uint8_t psk_value[40] = {0x0};
-static uint8_t mac_addr[6]	 = {0x00, 0x50, 0xC2, 0x7F, 0xBC, 0x01};
 
 bool WiFiClass::softAP(const char *ssid, const char *passphrase, int channel, bool ssidHidden, int maxClients) {
 	if (!enableAP(true))
@@ -20,19 +19,27 @@ bool WiFiClass::softAP(const char *ssid, const char *passphrase, int channel, bo
 
 	if (info.ssid != ssid)
 		info.ssid = strdup(ssid);
-	if (info.password != passphrase)
+	if (passphrase && info.password != passphrase)
 		info.password = strdup(passphrase);
+	if (!info.bssid) {
+		// heap copy: resetNetworkInfo() frees it
+		info.bssid = (uint8_t *)malloc(MAC_ADDRESS_LEN);
+		if (!info.bssid) {
+			LT_EM(WIFI, "SoftAP: out of memory");
+			return false;
+		}
+	}
+	softAPmacAddress(info.bssid);
 	info.ssidHidden = ssidHidden;
-	info.bssid		= softAPmacAddress(mac_addr);
 	info.channel	= channel;
-	info.auth		= passphrase ? LN_WIFI_AUTH_WPA2_PSK : LN_WIFI_AUTH_OPEN;
+	info.auth		= info.password ? LN_WIFI_AUTH_WPA2_PSK : LN_WIFI_AUTH_OPEN;
 
 	LT_IM(WIFI, "Creating SoftAP %s", ssid);
 
 	// clang-format off
 	wifi_softap_cfg_t ap_cfg = {
 		.ssid  = info.ssid,
-		.pwd   = info.password,
+		.pwd   = info.password ? info.password : (char *)"",
 		.bssid = info.bssid,
 		.ext_cfg = {
 			.channel		 = (uint8_t)info.channel,
@@ -49,7 +56,6 @@ bool WiFiClass::softAP(const char *ssid, const char *passphrase, int channel, bo
 		memset(psk_value, 0, sizeof(psk_value));
 		if (0 == ln_psk_calc(ap_cfg.ssid, ap_cfg.pwd, psk_value, sizeof(psk_value))) {
 			ap_cfg.ext_cfg.psk_value = psk_value;
-			hexdump(psk_value, sizeof(psk_value));
 		}
 	}
 

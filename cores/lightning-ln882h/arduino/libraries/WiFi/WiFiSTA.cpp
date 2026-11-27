@@ -50,7 +50,7 @@ bool WiFiClass::config(IPAddress localIP, IPAddress gateway, IPAddress subnet, I
 	if (d1.addr)
 		dns_setserver(0, &d1);
 	if (d2.addr)
-		dns_setserver(0, &d2);
+		dns_setserver(1, &d2);
 
 	if (!localIP[0]) {
 		info.localIP = 0;
@@ -69,9 +69,17 @@ bool WiFiClass::config(IPAddress localIP, IPAddress gateway, IPAddress subnet, I
 
 bool WiFiClass::reconnect(const uint8_t *bssid) {
 	WiFiNetworkInfo &info = DATA->sta;
+	if (!info.ssid) {
+		LT_EM(WIFI, "SSID not specified");
+		return false;
+	}
 	LT_IM(WIFI, "Connecting to %s (bssid=%p)", info.ssid, bssid);
 
-	if (bssid != info.bssid) {
+	// remember the BSSID to join (NULL: any AP with this SSID)
+	if (!bssid) {
+		free(info.bssid);
+		info.bssid = NULL;
+	} else if (bssid != info.bssid) {
 		if (!info.bssid)
 			info.bssid = (uint8_t *)malloc(BSSID_LEN);
 		memcpy(info.bssid, bssid, BSSID_LEN);
@@ -80,8 +88,8 @@ bool WiFiClass::reconnect(const uint8_t *bssid) {
 	uint8_t psk_value[40]	   = {0x0};
 	wifi_sta_connect_t connect = {
 		.ssid	   = info.ssid,
-		.pwd	   = info.password,
-		.bssid	   = NULL, // info.bssid,
+		.pwd	   = info.password ? info.password : (char *)"",
+		.bssid	   = info.bssid,
 		.psk_value = NULL,
 	};
 	wifi_scan_cfg_t scan_cfg = {
@@ -90,7 +98,7 @@ bool WiFiClass::reconnect(const uint8_t *bssid) {
 		.scan_time = 5,
 	};
 
-	if (0 == ln_psk_calc(connect.ssid, connect.pwd, psk_value, sizeof(psk_value)))
+	if (info.password && 0 == ln_psk_calc(connect.ssid, connect.pwd, psk_value, sizeof(psk_value)))
 		connect.psk_value = psk_value;
 
 	LT_DM(WIFI, "Starting WiFi...");
@@ -100,8 +108,14 @@ bool WiFiClass::reconnect(const uint8_t *bssid) {
 	// int ret = wifi_sta_connect_v2(&connect, &scan_cfg, 10);
 	__wrap_ln_printf_enable();
 
-	LT_DM(WIFI, "Start OK (%d)", ret);
+	if (ret != 0) {
+		LT_EM(WIFI, "Connection failed; ret=%d", ret);
+		return false;
+	}
 
+	// the SDK connects in the background; like the Beken core, success here means
+	// "connecting", the result arrives as STA_CONNECTED / STA_DISCONNECTED events
+	LT_DM(WIFI, "Start OK");
 	return true;
 }
 

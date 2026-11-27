@@ -26,8 +26,13 @@ static void wifiEventStaConnected(void *arg) {
 	eventInfo.wifi_sta_connected.ssid_len = ssid.length();
 	eventInfo.wifi_sta_connected.channel  = pWiFi->channel();
 	eventInfo.wifi_sta_connected.authmode = pWiFi->getEncryption();
-	memcpy(eventInfo.wifi_sta_connected.ssid, ssid.c_str(), eventInfo.wifi_sta_connected.ssid_len + 1);
-	memcpy(eventInfo.wifi_sta_connected.bssid, pWiFi->BSSID(), 6);
+	// ssid[32] is not NUL-terminated (as in ESP-IDF); a 32-byte SSID fills it
+	if (eventInfo.wifi_sta_connected.ssid_len > sizeof(eventInfo.wifi_sta_connected.ssid))
+		eventInfo.wifi_sta_connected.ssid_len = sizeof(eventInfo.wifi_sta_connected.ssid);
+	memcpy(eventInfo.wifi_sta_connected.ssid, ssid.c_str(), eventInfo.wifi_sta_connected.ssid_len);
+	uint8_t *bssid = pWiFi->BSSID();
+	if (bssid)
+		memcpy(eventInfo.wifi_sta_connected.bssid, bssid, 6);
 
 	WiFiNetworkInfo &info = pDATA->sta;
 	if (info.localIP) {
@@ -51,8 +56,9 @@ static void wifiEventStaDisconnected(void *arg) {
 	if (!pWiFi)
 		return; // failsafe
 
+	// the SDK's disconnect callback carries no reason
 	eventInfo.wifi_sta_disconnected.ssid_len = 0;
-	eventInfo.wifi_sta_disconnected.reason	 = WIFI_REASON_ASSOC_LEAVE;
+	eventInfo.wifi_sta_disconnected.reason	 = WIFI_REASON_UNSPECIFIED;
 	pWiFi->postEvent(ARDUINO_EVENT_WIFI_STA_DISCONNECTED, eventInfo);
 }
 
