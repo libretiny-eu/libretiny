@@ -52,7 +52,7 @@ PWM                      | ✔️        | ✔️        | ✔️         | ❓ 
 Interrupts               | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 Analog input (ADC)       | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 `Wire` (I²C)             | ❌         | ❌         | ❗          | ❌          | ❌         | ❓
-`SPI`                    | ❌         | ❌         | ❌          | ❌          | ❌         | ❌
+`SPI`                    | ❌         | ❌         | ❌          | ❌          | ❌         | ✔️
 `Serial`                 | ✔️        | ✔️        | ✔️         | ✔️         | ❓         | ✔️
 `SoftwareSerial`         | ❌         | ❌         | ✔️         | ❌          | ❌         | ❌
 **NETWORKING**           |           |           |            |            |            |

@@ -52,16 +52,19 @@ unsigned long micros(void) {
 }
 
 void pinRemoveMode(PinInfo *pin, uint32_t mask) {
-	PinData *data = pinData(pin);
+	PinData *data	   = pinData(pin);
+	uint32_t base	   = GPIO_GET_BASE(pin->gpio);
+	gpio_pin_t gpioPin = GPIO_GET_PIN(pin->gpio);
+	// IRQ before GPIO: it must not depend on data->gpio, which is freed below
+	if ((mask & PIN_IRQ) && (pin->enabled & PIN_IRQ)) {
+		data->irqHandler = NULL;
+		hal_gpio_pin_it_en(base, gpioPin, HAL_DISABLE);
+		pinDisable(pin, PIN_IRQ);
+	}
 	if ((mask & PIN_GPIO) && (pin->enabled & PIN_GPIO)) {
-		hal_gpio_pin_direction_set(data->gpio_base, data->gpio->pin, GPIO_INPUT);
+		hal_gpio_pin_direction_set(base, gpioPin, GPIO_INPUT);
 		free(data->gpio);
 		data->gpio = NULL;
 		pinDisable(pin, PIN_GPIO);
-	}
-	if ((mask & PIN_IRQ) && (pin->enabled & PIN_IRQ)) {
-		data->irqHandler = NULL;
-		hal_gpio_pin_it_en(data->gpio_base, data->gpio->pin, HAL_DISABLE);
-		pinDisable(pin, PIN_IRQ);
 	}
 }
