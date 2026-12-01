@@ -48,7 +48,7 @@ Deep sleep               | ❓         | ✔️        | ❌          | ❌     
 Watchdog timer           | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 **PERIPHERALS** (Wiring) |           |           |            |            |            |
 Digital I/O              | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
-PWM                      | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ❌
+PWM                      | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 Interrupts               | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 Analog input (ADC)       | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 `Wire` (I²C)             | ❌         | ❌         | ❗          | ❌          | ❌         | ❓
