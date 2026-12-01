@@ -44,7 +44,7 @@ Wiring Core              | ✔️        | ✔️        | ✔️         | ✔�
 **PERIPHERALS** (Core)   |           |           |            |            |            |
 UART I/O                 | ✔️        | ✔️        | ✔️         | ✔️         | ✔️         | ✔️
 Flash I/O                | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
-Deep sleep               | ❓         | ✔️        | ❌          | ❌          | ❓         | ❌
+Deep sleep               | ❓         | ✔️        | ❌          | ❌          | ❓         | ✔️
 Watchdog timer           | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
 **PERIPHERALS** (Wiring) |           |           |            |            |            |
 Digital I/O              | ✔️        | ✔️        | ✔️         | ❓          | ❓         | ✔️
