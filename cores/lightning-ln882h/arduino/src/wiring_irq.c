@@ -76,6 +76,13 @@ void attachInterruptParam(pin_size_t interruptNumber, voidFuncPtrParam callback,
 		default:
 			return;
 	}
+	// the pin must be a GPIO input (or output) to raise interrupts; set it up
+	// if attachInterrupt() comes without pinMode()
+	if (!pinEnabled(pin, PIN_GPIO))
+		pinMode(interruptNumber, INPUT);
+	if (!data->gpio)
+		return;
+
 	pinEnable(pin, PIN_IRQ);
 	data->irqMode = mode;
 
@@ -89,6 +96,6 @@ void attachInterruptParam(pin_size_t interruptNumber, voidFuncPtrParam callback,
 void detachInterrupt(pin_size_t interruptNumber) {
 	pinCheckGetData(interruptNumber, PIN_IRQ, );
 
-	hal_gpio_pin_it_en(data->gpio_base, data->gpio->pin, HAL_DISABLE);
+	hal_gpio_pin_it_en(GPIO_GET_BASE(pin->gpio), GPIO_GET_PIN(pin->gpio), HAL_DISABLE);
 	pinModeRemove(interruptNumber, PIN_IRQ);
 }
