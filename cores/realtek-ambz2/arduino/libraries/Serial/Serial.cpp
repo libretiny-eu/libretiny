@@ -31,7 +31,17 @@ void SerialClass::beginPrivate(unsigned long baudrate, uint16_t config) {
 	} else {
 		this->data->uart = uart = new hal_uart_adapter_t();
 		// TODO handle PIN_INVALID
-		hal_uart_init(uart, this->tx, this->rx, nullptr);
+		if (hal_uart_init(uart, this->tx, this->rx, nullptr) != HAL_OK) {
+			LT_E("UART%u init failed, RX=%d,TX=%d", this->port, this->rx, this->tx);
+			if (!uart->is_inited) {
+				// nothing for endPrivate() to deinit
+				delete uart;
+				this->data->uart = nullptr;
+			}
+			// closed port: operator bool() is false
+			this->end();
+			return;
+		}
 	}
 
 	if (this->rx != PIN_INVALID) {
