@@ -44,6 +44,8 @@ queue.AppendPublic(
         "LN882H",
         ("PLATFORM_LN882H", "1"),
         ("MBEDTLS_CONFIG_FILE", r"\"mbedtls_config.h\""),
+        # entropy from the hardware TRNG (mbedtls_hardware_poll() in base/api/lt_utils.c)
+        "MBEDTLS_ENTROPY_HARDWARE_ALT",
     ],
     ASFLAGS=[
         "-mcpu=cortex-m4",
@@ -101,7 +103,7 @@ queue.AddLibrary(
     base_dir="$SDK_DIR",
     srcs=[
         # MCU
-        "+<mcu/ln882h/system_ln882h.c>"
+        "+<mcu/ln882h/system_ln882h.c>",
         # Hal
         "+<mcu/driver_ln882h/hal/*.c>",
         # FreeRTOS

@@ -4,6 +4,7 @@
 #include <sdk_private.h>
 
 extern uint8_t uart_print_port;
+extern void ln_trng_init(void);
 extern Serial_t m_LogSerial;
 
 static void lt_init_log(void) {
@@ -25,6 +26,8 @@ void lt_init_family() {
 
 	// 2. register os heap mem
 	OS_DefineHeapRegions();
+	// TRNG lock (needs the heap; created before anything can use the TRNG)
+	ln_trng_init();
 
 	// 3. log init
 	lt_init_log();

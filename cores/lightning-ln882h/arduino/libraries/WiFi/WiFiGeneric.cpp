@@ -4,6 +4,50 @@
 
 static uint8_t psk_value[40] = {0x0};
 
+// Tx power. The SDK has no API for it. Its Wi-Fi library keeps the transmit gain of 802.11b (PHY register 0x20) and
+// 802.11g/n (0x1F) in two globals (60 and 76 by default, plus the eFuse trim). update_phy_tx_power() shifts both by
+// a step count and writes them to the PHY; the temperature compensation uses the same call, and a PHY restart
+// (initialize_phy) writes the globals back, so a shift stays in place. The library clamps the gain at 127 but not
+// at 0: a shift below 0 would wrap to full power, so the gain is kept TX_GAIN_FLOOR steps above it.
+// The SDK documents neither the step size nor the absolute power: one step is taken as 0.25 dB and the default gain
+// as 20 dBm, so the dBm values are nominal. Only lowering is allowed.
+extern "C" {
+void update_phy_tx_power(int8_t all, int8_t b, int8_t gn);
+uint8_t get_phy_b1_20(void);
+uint8_t get_phy_b1_1f(void);
+}
+
+#define TX_POWER_MAX_QDBM 80 // 20 dBm in 0.25 dBm units: the SDK's default gain
+#define TX_GAIN_FLOOR	  4	 // steps kept above gain 0 (room for the temperature compensation)
+
+static int txPowerTarget = 0; // wanted shift in gain steps (<= 0)
+static int txPowerShift	 = 0; // shift applied to the PHY
+
+static void txPowerApply() {
+	int delta = txPowerTarget - txPowerShift;
+	if (delta == 0)
+		return;
+	uint8_t b = get_phy_b1_20(), gn = get_phy_b1_1f();
+	int room = (b < gn ? b : gn) - TX_GAIN_FLOOR; // how far the gain may still go down
+	if (room < 0)
+		room = 0;
+	if (delta < -room)
+		delta = -room;
+	if (delta == 0)
+		return;
+	update_phy_tx_power((int8_t)delta, 0, 0);
+	txPowerShift += delta;
+	LT_DM(
+		WIFI,
+		"Tx power shift %d steps, gain b %u -> %u, gn %u -> %u",
+		txPowerShift,
+		b,
+		get_phy_b1_20(),
+		gn,
+		get_phy_b1_1f()
+	);
+}
+
 bool WiFiClass::modePriv(WiFiMode mode, WiFiModeAction sta, WiFiModeAction ap) {
 	__wrap_ln_printf_disable();
 
@@ -21,6 +65,8 @@ bool WiFiClass::modePriv(WiFiMode mode, WiFiModeAction sta, WiFiModeAction ap) {
 		registerWifiHandlers();
 		DATA->mode		  = WIFI_MODE_NULL;
 		DATA->initialized = true;
+		// a setTxPower() before the PHY existed
+		txPowerApply();
 	}
 
 	LT_HEAP_I();
@@ -132,6 +178,23 @@ bool WiFiClass::setSleep(bool enable) {
 
 bool WiFiClass::getSleep() {
 	return DATA->sleep;
+}
+
+// power in 0.25 dBm units (as wifi_power_t on the ESP32 and ESPHome's output_power), nominal: see txPowerApply()
+bool WiFiClass::setTxPower(int power) {
+	int target = power - TX_POWER_MAX_QDBM;
+	if (target > 0)
+		target = 0;
+	if (target < -127)
+		target = -127;
+	txPowerTarget = target;
+	if (DATA->initialized)
+		txPowerApply();
+	return true;
+}
+
+int WiFiClass::getTxPower() {
+	return TX_POWER_MAX_QDBM + txPowerShift;
 }
 
 IPAddress WiFiClass::hostByName(const char *hostname) {

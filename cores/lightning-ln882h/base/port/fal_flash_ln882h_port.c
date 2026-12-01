@@ -23,10 +23,12 @@ static int write(long offset, const uint8_t *buf, size_t size) {
 }
 
 static int erase(long offset, size_t size) {
+	// erase every block touched by [offset, offset + size)
+	long end = offset + size;
 	offset &= ~(FLASH_ERASE_MIN_SIZE - 1);
-	size = ((size - 1) / FLASH_ERASE_MIN_SIZE) + 1;
-	hal_flash_erase(offset, size * FLASH_ERASE_MIN_SIZE);
-	return size * FLASH_ERASE_MIN_SIZE;
+	end = (end + FLASH_ERASE_MIN_SIZE - 1) & ~(FLASH_ERASE_MIN_SIZE - 1);
+	hal_flash_erase(offset, end - offset);
+	return end - offset;
 }
 
 const struct fal_flash_dev flash0 = {

@@ -11,20 +11,26 @@
 #define WIRE_HAS_END	  1
 #define WIRE_DEFAULT_FREQ 100000
 
-#ifndef I2C_PRIV
-#define I2C_PRIV void
-#endif
-
 using arduino::RingBuffer;
 
 class TwoWire : public HardwareI2C {
   private:
-	I2C_PRIV *_i2c = NULL;
+	bool _active	 = false; // bus set up by begin()
+	bool _holdingBus = false; // last transfer ended without STOP (next one is a repeated START)
+	bool _txBegun	 = false; // between beginTransmission() and endTransmission()
+	bool _txOverflow = false; // write() found the TX buffer full
+	uint8_t _txAddr	 = 0;
+	bool _inSetPins	 = false;
 
 	RingBuffer _rxBuf;
 	RingBuffer _txBuf;
-	uint8_t _txAddr = 0;
-	bool _inSetPins = false;
+
+	void routePins(bool enable);
+	void applyClock();
+	uint8_t waitFlag(uint8_t flag, bool checkNack);
+	uint8_t startTransfer(uint8_t address, bool read);
+	void stopTransfer(bool stopBit);
+	void recover();
 
   public:
 	TwoWire();
@@ -45,6 +51,23 @@ class TwoWire : public HardwareI2C {
 	size_t requestFrom(uint8_t address, size_t len, bool stopBit);
 	size_t write(uint8_t data);
 	size_t write(const uint8_t *data, size_t len);
+
+	// Wire.write(0x10) passes an int: resolve it as on AVR / ESP Arduino
+	inline size_t write(int data) {
+		return write((uint8_t)data);
+	}
+
+	inline size_t write(unsigned int data) {
+		return write((uint8_t)data);
+	}
+
+	inline size_t write(long data) {
+		return write((uint8_t)data);
+	}
+
+	inline size_t write(unsigned long data) {
+		return write((uint8_t)data);
+	}
 
 	int available();
 	int read();
