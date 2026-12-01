@@ -44,3 +44,13 @@ void lt_deep_sleep_config_timer(uint32_t sleep_duration);
  * @brief Start deep sleep
  */
 void lt_deep_sleep_enter();
+
+/**
+ * @brief Time spent in the last deep sleep, in milliseconds
+ *
+ * For families whose wake-up reason does not say which source ended the sleep: compared with the timer that was
+ * set, a shorter sleep means a pin woke the chip up.
+ *
+ * @return the time slept, 0 if unknown or not woken up from deep sleep
+ */
+uint32_t lt_deep_sleep_get_slept_ms();
