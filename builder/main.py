@@ -26,6 +26,7 @@ python_deps = {
 env.SConscript("python-venv.py", exports="env")
 env.ConfigurePythonVenv()
 env.InstallPythonDependencies(python_deps)
+env.SConscript("utils/ltchiptool-xr806.py", exports="env")
 
 # Utilities
 env.SConscript("utils/config.py", exports="env")
