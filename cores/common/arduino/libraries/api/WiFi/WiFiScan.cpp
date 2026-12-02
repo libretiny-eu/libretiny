@@ -23,6 +23,8 @@ int16_t WiFiClass::scanComplete() {
 		return 0;
 	if (scan->running)
 		return WIFI_SCAN_RUNNING;
+	if (scan->failed)
+		return WIFI_SCAN_FAILED;
 	return scan->count;
 }
 
