@@ -101,7 +101,8 @@ typedef struct {
  * RAM and peripherals keep their state. With LT_SLEEP_CAP_KEEPS_WIFI, the WiFi station stays connected.
  *
  * @param config wake sources
- * @param wake_reason LT_WAKE_* bits, set when LT_SLEEP_OK is returned; may be NULL
+ * @param wake_reason LT_WAKE_* bits, set when LT_SLEEP_OK is returned; with LT_SLEEP_REFUSED, the source that
+ * refused, if known (e.g. LT_WAKE_WIFI: the WiFi driver was still delivering data), else 0. May be NULL
  * @return result
  */
 lt_sleep_status_t lt_light_sleep_enter(const lt_sleep_config_t *config, uint32_t *wake_reason);
@@ -112,6 +113,30 @@ lt_sleep_status_t lt_light_sleep_enter(const lt_sleep_config_t *config, uint32_t
  * @param pin GPIO number
  */
 bool lt_light_sleep_pin_valid(int pin);
+
+typedef void *lt_sleep_lock_t;
+
+/**
+ * @brief Create a lock that keeps the chip awake while it is held, also against a sleep that has already begun.
+ *
+ * @param name name for debugging
+ * @return the lock; NULL if the chip has no such locks (acquire and release then do nothing)
+ */
+lt_sleep_lock_t lt_sleep_lock_create(const char *name);
+
+/**
+ * @brief Hold the lock: the chip does not sleep until it is released. Safe to call from any task.
+ *
+ * @return false if the lock could not be taken
+ */
+bool lt_sleep_lock_acquire(lt_sleep_lock_t lock);
+
+/**
+ * @brief Release the lock.
+ *
+ * @return false on error
+ */
+bool lt_sleep_lock_release(lt_sleep_lock_t lock);
 
 /**
  * @brief Set how often the WiFi receiver wakes up while the chip sleeps.

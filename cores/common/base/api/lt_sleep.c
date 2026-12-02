@@ -28,6 +28,18 @@ __attribute__((weak)) bool lt_light_sleep_pin_valid(int pin) {
 	return false;
 }
 
+__attribute__((weak)) lt_sleep_lock_t lt_sleep_lock_create(const char *name) {
+	return NULL;
+}
+
+__attribute__((weak)) bool lt_sleep_lock_acquire(lt_sleep_lock_t lock) {
+	return true;
+}
+
+__attribute__((weak)) bool lt_sleep_lock_release(lt_sleep_lock_t lock) {
+	return true;
+}
+
 __attribute__((weak)) bool lt_wifi_set_sleep_interval(uint8_t interval, uint8_t listen_interval) {
 	return false;
 }
