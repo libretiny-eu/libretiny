@@ -152,6 +152,7 @@ typedef struct {
 
 typedef struct {
 	bool running		  = false;
+	bool failed			  = false; // the scan ended without results because of an error
 	unsigned long timeout = 0;
 	uint8_t count		  = 0;
 	WiFiScanAP *ap		  = NULL;

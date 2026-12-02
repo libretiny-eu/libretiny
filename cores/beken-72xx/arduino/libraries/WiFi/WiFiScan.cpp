@@ -21,13 +21,15 @@ static void scanHandler(void *ctx, uint8_t param) {
 	result.ApList = NULL;
 	if (wlan_sta_scan_result(&result)) {
 		LT_EM(WIFI, "Failed to get scan result");
+		scan->failed = true;
 		goto end;
 	}
 	LT_IM(WIFI, "Found %d APs", result.ApNum);
 
 	apNum = cls->scanAlloc(result.ApNum);
-	if (0 == apNum) {
+	if (0 == apNum && result.ApNum != 0) {
 		LT_WM(WIFI, "scan->ap alloc failed");
+		scan->failed = true;
 		goto end;
 	}
 
@@ -99,7 +101,7 @@ int16_t WiFiClass::scanNetworks(bool async, bool showHidden, bool passive, uint3
 			ret = WIFI_SCAN_FAILED;
 			goto exit;
 		}
-		ret = scan->count;
+		ret = scan->failed ? WIFI_SCAN_FAILED : scan->count;
 		goto exit;
 	}
 

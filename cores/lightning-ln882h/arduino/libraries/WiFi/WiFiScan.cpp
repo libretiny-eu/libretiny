@@ -18,13 +18,15 @@ static void scanHandler(void *arg) {
 	// 1.get ap info list.
 	if (wifi_manager_get_ap_list(&list, &node_count)) {
 		LT_EM(WIFI, "Failed to get scan result");
+		scan->failed = true;
 		goto end;
 	}
 	LT_IM(WIFI, "Found %d APs", node_count);
 
 	cls->scanAlloc(node_count);
-	if (!scan->ap) {
+	if (!scan->ap && node_count != 0) {
 		LT_WM(WIFI, "scan->ap alloc failed");
+		scan->failed = true;
 		goto end;
 	}
 
@@ -51,7 +53,7 @@ end:
 		// Send event scan finished
 		EventInfo eventInfo;
 		memset(&eventInfo, 0, sizeof(EventInfo));
-		eventInfo.wifi_scan_done.status = 0;
+		eventInfo.wifi_scan_done.status = scan->failed ? 1 : 0;
 		eventInfo.wifi_scan_done.number = scan->count;
 		pWiFi->postEvent(ARDUINO_EVENT_WIFI_SCAN_DONE, eventInfo);
 	}
@@ -104,7 +106,7 @@ int16_t WiFiClass::scanNetworks(bool async, bool showHidden, bool passive, uint3
 			ret = WIFI_SCAN_FAILED;
 			goto exit;
 		}
-		ret = scan->count;
+		ret = scan->failed ? WIFI_SCAN_FAILED : scan->count;
 		goto exit;
 	}
 
