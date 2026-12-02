@@ -4,6 +4,10 @@
 
 #include <libretiny.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Enable GPIO Wakeup from Deep Sleep.
  *
@@ -88,7 +92,7 @@ typedef enum {
 } lt_sleep_status_t;
 
 typedef struct {
-	uint32_t timer_ms;		   //!< wake up after this time; always armed
+	uint32_t timer_ms;		   //!< wake up after this time; always armed. The chip may clamp it to its timer range
 	int pin;				   //!< wake pin (GPIO number), or -1
 	bool pin_high;			   //!< wake on a rising edge, else on a falling edge
 	bool (*commit)(void *arg); //!< called right before entry, with the wake sources armed; false refuses. May be NULL
@@ -120,7 +124,8 @@ typedef void *lt_sleep_lock_t;
  * @brief Create a lock that keeps the chip awake while it is held, also against a sleep that has already begun.
  *
  * @param name name for debugging
- * @return the lock; NULL if the chip has no such locks (acquire and release then do nothing)
+ * @return the lock; NULL if the chip has no such locks (acquire and release then do nothing and return true).
+ * On a chip that has them, NULL means the lock could not be created, and acquire and release return false.
  */
 lt_sleep_lock_t lt_sleep_lock_create(const char *name);
 
@@ -143,7 +148,8 @@ bool lt_sleep_lock_release(lt_sleep_lock_t lock);
  *
  * @param interval wake up for every n-th beacon (counted in DTIM periods on chips that know the DTIM period
  * of the access point, e.g. XR806; in beacons on others, e.g. BK7236), 1 = every one
- * @param listen_interval listen interval sent to the access point; 0 = the chip default
+ * @param listen_interval listen interval; 0 = the chip default. A chip that cannot use another than its default
+ * returns false
  * @return false if the chip does not support it
  */
 bool lt_wifi_set_sleep_interval(uint8_t interval, uint8_t listen_interval);
@@ -177,3 +183,7 @@ bool lt_uart_is_idle(uint8_t port);
  * @return the count; 0 if the chip does not support it
  */
 uint32_t lt_uart_activity(uint8_t port);
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
