@@ -76,7 +76,7 @@ uint32_t lt_light_sleep_caps();
 #define LT_WAKE_TIMER (1u << 0)
 #define LT_WAKE_PIN	  (1u << 1)
 #define LT_WAKE_WIFI  (1u << 2)
-#define LT_WAKE_OTHER (1u << 31)
+#define LT_WAKE_OTHER (1u << 31) //!< any other source, e.g. a software or internal event; may come with others
 
 typedef enum {
 	LT_SLEEP_OK = 0,		//!< the chip slept; the wake reason is set
