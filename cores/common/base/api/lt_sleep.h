@@ -89,7 +89,7 @@ typedef enum {
 
 typedef struct {
 	uint32_t timer_ms;		   //!< wake up after this time; always armed
-	int pin;				   //!< wake pin (Arduino pin number), or -1
+	int pin;				   //!< wake pin (GPIO number), or -1
 	bool pin_high;			   //!< wake on a rising edge, else on a falling edge
 	bool (*commit)(void *arg); //!< called right before entry, with the wake sources armed; false refuses. May be NULL
 	void *arg;				   //!< argument of commit
@@ -109,7 +109,7 @@ lt_sleep_status_t lt_light_sleep_enter(const lt_sleep_config_t *config, uint32_t
 /**
  * @brief Check if a pin can wake the chip from lt_light_sleep_enter().
  *
- * @param pin Arduino pin number
+ * @param pin GPIO number
  */
 bool lt_light_sleep_pin_valid(int pin);
 
@@ -118,7 +118,7 @@ bool lt_light_sleep_pin_valid(int pin);
  *
  * @param interval wake up for every n-th beacon (counted in DTIM periods on chips that know the DTIM period
  * of the access point, e.g. XR806; in beacons on others, e.g. BK7236), 1 = every one
- * @param listen_interval listen interval sent to the access point; 0 = same as interval
+ * @param listen_interval listen interval sent to the access point; 0 = the chip default
  * @return false if the chip does not support it
  */
 bool lt_wifi_set_sleep_interval(uint8_t interval, uint8_t listen_interval);
