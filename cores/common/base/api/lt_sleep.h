@@ -57,3 +57,98 @@ void lt_deep_sleep_enter();
  * @return false if the chip does not support light sleep
  */
 bool lt_light_sleep_allow(bool allow);
+
+/** @brief lt_light_sleep_allow() works: the chip sleeps by itself while idle. */
+#define LT_SLEEP_CAP_AUTO		(1u << 0)
+/** @brief lt_light_sleep_enter() works: the chip sleeps on request. */
+#define LT_SLEEP_CAP_ENTER		(1u << 1)
+/** @brief The WiFi station stays connected while the chip sleeps. */
+#define LT_SLEEP_CAP_KEEPS_WIFI (1u << 2)
+
+/**
+ * @brief Light sleep modes the chip supports.
+ *
+ * @return LT_SLEEP_CAP_* bits; 0 if the chip does not support light sleep
+ */
+uint32_t lt_light_sleep_caps();
+
+/** @brief Wake reasons of lt_light_sleep_enter() */
+#define LT_WAKE_TIMER (1u << 0)
+#define LT_WAKE_PIN	  (1u << 1)
+#define LT_WAKE_WIFI  (1u << 2)
+#define LT_WAKE_OTHER (1u << 31)
+
+typedef enum {
+	LT_SLEEP_OK = 0,		//!< the chip slept; the wake reason is set
+	LT_SLEEP_NOT_SUPPORTED, //!< the chip cannot sleep on request
+	LT_SLEEP_PIN_INVALID,	//!< the pin cannot wake the chip
+	LT_SLEEP_PIN_BUSY,		//!< the pin is used otherwise, or already at its wake level
+	LT_SLEEP_REFUSED,		//!< the commit callback or the SDK refused to sleep
+	LT_SLEEP_FAILED,		//!< any other error (wake timer, power management)
+} lt_sleep_status_t;
+
+typedef struct {
+	uint32_t timer_ms;		   //!< wake up after this time; always armed
+	int pin;				   //!< wake pin (Arduino pin number), or -1
+	bool pin_high;			   //!< wake on a rising edge, else on a falling edge
+	bool (*commit)(void *arg); //!< called right before entry, with the wake sources armed; false refuses. May be NULL
+	void *arg;				   //!< argument of commit
+} lt_sleep_config_t;
+
+/**
+ * @brief Sleep now, until the timer, the pin or received WiFi data wakes the chip.
+ *
+ * RAM and peripherals keep their state. With LT_SLEEP_CAP_KEEPS_WIFI, the WiFi station stays connected.
+ *
+ * @param config wake sources
+ * @param wake_reason LT_WAKE_* bits, set when LT_SLEEP_OK is returned; may be NULL
+ * @return result
+ */
+lt_sleep_status_t lt_light_sleep_enter(const lt_sleep_config_t *config, uint32_t *wake_reason);
+
+/**
+ * @brief Check if a pin can wake the chip from lt_light_sleep_enter().
+ *
+ * @param pin Arduino pin number
+ */
+bool lt_light_sleep_pin_valid(int pin);
+
+/**
+ * @brief Set how often the WiFi receiver wakes up while the chip sleeps.
+ *
+ * @param interval wake up for every n-th beacon (counted in DTIM periods on chips that know the DTIM period
+ * of the access point, e.g. XR806; in beacons on others, e.g. BK7236), 1 = every one
+ * @param listen_interval listen interval sent to the access point; 0 = same as interval
+ * @return false if the chip does not support it
+ */
+bool lt_wifi_set_sleep_interval(uint8_t interval, uint8_t listen_interval);
+
+/**
+ * @brief Turn the UART receiver on or off, e.g. while a sleeping peer puts noise on the line. Safe in an ISR.
+ *
+ * @return false if the chip does not support it
+ */
+bool lt_uart_set_rx_enabled(uint8_t port, bool enabled);
+
+/**
+ * @brief Wait until the UART has sent every byte, e.g. a log line before sleeping.
+ *
+ * @return false on timeout, or if the chip does not support it
+ */
+bool lt_uart_wait_tx_done(uint8_t port, uint32_t timeout_ms);
+
+/**
+ * @brief Check if the UART line and its receive buffer are idle. Safe in an ISR.
+ *
+ * @return false if busy, or if the chip does not support it
+ */
+bool lt_uart_is_idle(uint8_t port);
+
+/**
+ * @brief Count of UART activity: bytes sent and received, and line errors. Safe in an ISR.
+ *
+ * Compare two values to see if there was activity in between.
+ *
+ * @return the count; 0 if the chip does not support it
+ */
+uint32_t lt_uart_activity(uint8_t port);

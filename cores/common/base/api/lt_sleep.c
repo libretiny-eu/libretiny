@@ -15,3 +15,35 @@ __attribute__((weak)) void lt_deep_sleep_enter();
 __attribute__((weak)) bool lt_light_sleep_allow(bool allow) {
 	return false;
 }
+
+__attribute__((weak)) uint32_t lt_light_sleep_caps() {
+	return 0;
+}
+
+__attribute__((weak)) lt_sleep_status_t lt_light_sleep_enter(const lt_sleep_config_t *config, uint32_t *wake_reason) {
+	return LT_SLEEP_NOT_SUPPORTED;
+}
+
+__attribute__((weak)) bool lt_light_sleep_pin_valid(int pin) {
+	return false;
+}
+
+__attribute__((weak)) bool lt_wifi_set_sleep_interval(uint8_t interval, uint8_t listen_interval) {
+	return false;
+}
+
+__attribute__((weak)) bool lt_uart_set_rx_enabled(uint8_t port, bool enabled) {
+	return false;
+}
+
+__attribute__((weak)) bool lt_uart_wait_tx_done(uint8_t port, uint32_t timeout_ms) {
+	return false;
+}
+
+__attribute__((weak)) bool lt_uart_is_idle(uint8_t port) {
+	return false;
+}
+
+__attribute__((weak)) uint32_t lt_uart_activity(uint8_t port) {
+	return 0;
+}
