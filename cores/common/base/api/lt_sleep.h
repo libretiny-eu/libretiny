@@ -86,13 +86,13 @@ typedef enum {
 	LT_SLEEP_OK = 0,		//!< the chip slept; the wake reason is set
 	LT_SLEEP_NOT_SUPPORTED, //!< the chip cannot sleep on request
 	LT_SLEEP_PIN_INVALID,	//!< the pin cannot wake the chip
-	LT_SLEEP_PIN_BUSY,		//!< the pin is used otherwise, or already at its wake level
+	LT_SLEEP_PIN_BUSY,		//!< the pin is used otherwise, or at its wake level (checked again after commit)
 	LT_SLEEP_REFUSED,		//!< the commit callback or the SDK refused to sleep
 	LT_SLEEP_FAILED,		//!< any other error (wake timer, power management)
 } lt_sleep_status_t;
 
 typedef struct {
-	uint32_t timer_ms;		   //!< wake up after this time; always armed. The chip may clamp it to its timer range
+	uint32_t timer_ms;		   //!< wake up this long after the call; always armed. The chip may clamp it to its range
 	int pin;				   //!< wake pin (GPIO number), or -1
 	bool pin_high;			   //!< wake on a rising edge, else on a falling edge
 	bool (*commit)(void *arg); //!< called right before entry, with the wake sources armed; false refuses. May be NULL
