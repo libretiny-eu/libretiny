@@ -54,6 +54,8 @@ class LibretinyPlatform(PlatformBase):
         super().__init__(manifest_path)
         self.custom_opts = {}
         self.versions = {}
+        # packages whose version names a repository of its own (name -> URL)
+        self.repo_versions = {}
         self.verbose = (
             "-v" in sys.argv
             or "--verbose" in sys.argv
@@ -206,6 +208,7 @@ class LibretinyPlatform(PlatformBase):
             if "://" in version:
                 # a version in a repository of its own, e.g. a fork with a new port
                 package["version"] = version
+                self.repo_versions[name] = version
                 continue
             if "base_url" not in package:
                 if "#" not in package.get("version", ""):
