@@ -100,7 +100,7 @@ image_ota.0x133000.bin          | OTA partition binary image - flashable at 0x13
 
 ## Other tools/guides
 
-- Official command-line [flashing tool](https://gitee.com/lightningsemi/ln882h-document-collection/blob/master/4.%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7/%E4%B8%B2%E5%8F%A3%E7%83%A7%E5%BD%95/LN882H%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7_V1.0.16.zip)
+- Official command-line [flashing tool](https://gitee.com/lightningsemi/ln882h-document-collection/blob/master/4.烧录工具/串口烧录/LN882H命令行工具_V1.0.16_260615.7z)
 
 	 Usage Examples:<br/>
 	 `LN882H_CMD_Tool.exe COM1 download flash 921600 0x0 image_firmware.0x000000.bin`<br/>
