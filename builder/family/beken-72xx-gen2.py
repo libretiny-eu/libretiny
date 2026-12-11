@@ -1,4 +1,3 @@
-
 from os.path import join
 
 from platformio.platform.base import PlatformBase
