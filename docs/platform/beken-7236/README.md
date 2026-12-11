@@ -20,8 +20,9 @@ Resources:
 - [Tuya T3-3S](https://developer.tuya.com/en/docs/iot/T3-3S-Module-Datasheet?id=Kdhkyow9fuplc) : module datasheet
 
 !!! note
-	Until the port is merged, the ARMINO SDK and its lwIP port are installed from separate repositories
-	(`framework-beken-armino` and `library-lwip` in `platform.json`).
+	Until the port is merged, the ARMINO SDK and its lwIP port are installed from the porting repositories:
+	[bavci1988/bk7236-sdk](https://github.com/bavci1988/bk7236-sdk) (`armino-v2.2.1`) and
+	[bavci1988/libretiny-lwip](https://github.com/bavci1988/libretiny-lwip) (`armino-v2.2.1-port`).
 
 ## Finding your board
 
