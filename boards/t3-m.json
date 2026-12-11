@@ -1,0 +1,18 @@
+{
+	"_base": [
+		"beken-7236",
+		"beken-7236-tuya",
+		"ic/bk7236-qfn40",
+		"pcb/t3-m"
+	],
+	"build": {
+		"mcu": "bk7236",
+		"variant": "t3-m"
+	},
+	"name": "T3-M Wi-Fi Module",
+	"url": "https://developer.tuya.com/en/docs/iot/T3-M-Moudule-Datasheet?id=Ke6h0cjl4ie54",
+	"vendor": "Tuya Inc.",
+	"pcb": {
+		"symbol": "T3-M"
+	}
+}
