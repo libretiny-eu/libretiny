@@ -1,7 +1,7 @@
 {
 	"pcb": {
 		"templates": [
-			"esp12e-22",
+			"esp12s",
 			"pcb-blue-light",
 			"tuya-16x24",
 			"rf-type1"

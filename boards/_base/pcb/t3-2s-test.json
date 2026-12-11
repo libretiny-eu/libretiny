@@ -1,0 +1,44 @@
+{
+	"pcb": {
+		"test_pads": {
+			"TTX1": "t3-2s.back.u1_txd.anchor",
+			"TRX1": "t3-2s.back.u1_rxd.anchor"
+		},
+		"back": [
+			{
+				"type": "rect",
+				"pos": "5.5,8.0",
+				"size": "3.35,3.66",
+				"preset": "copper1"
+			},
+			{
+				"id": "u1_txd",
+				"name": "label_line_up",
+				"pos": "4.7,12.3",
+				"vars": {
+					"DIR": "left",
+					"W": 2.5,
+					"H": 0
+				}
+			},
+			{
+				"name": "test_pad_1mm",
+				"pos": "5.5,12.2"
+			},
+			{
+				"id": "u1_rxd",
+				"name": "label_line_up",
+				"pos": "8.3,12.3",
+				"vars": {
+					"DIR": "right",
+					"W": 2.5,
+					"H": 0
+				}
+			},
+			{
+				"name": "test_pad_1mm",
+				"pos": "6.8,12.2"
+			}
+		]
+	}
+}

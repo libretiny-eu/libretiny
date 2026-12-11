@@ -3,7 +3,8 @@
 		"beken-7236",
 		"beken-7236-tuya",
 		"ic/bk7236-qfn40",
-		"pcb/t3-2s"
+		"pcb/t3-2s",
+		"pcb/t3-2s-test"
 	],
 	"build": {
 		"mcu": "bk7236",
