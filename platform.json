@@ -71,6 +71,20 @@
         }
       }
     },
+    "framework-beken-armino": {
+      "type": "framework",
+      "optional": true,
+      "version": "https://github.com/bavci1988/bk7236-sdk#armino-v2.2.1",
+      "toolchains": {
+        "any": "gccarmnoneeabi@~1.100301.0"
+      },
+      "libraries": {
+        "lwip": {
+          "2.2.0": "https://github.com/bavci1988/libretiny-lwip#armino-v2.2.1-port",
+          "default": "https://github.com/bavci1988/libretiny-lwip#armino-v2.2.1-port"
+        }
+      }
+    },
     "framework-lightning-ln882h": {
       "type": "framework",
       "optional": true,
