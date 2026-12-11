@@ -3,7 +3,7 @@
 ## Introduction
 
 Beken BK7236 is a Wi-Fi 6 and BLE microcontroller. Tuya sells it as "T3" in the T3 series of modules (T3-U, T3-2S,
-T3-3S and others). LibreTiny builds it on Beken's ARMINO SDK, not on the BDK used for BK7231.
+T3-3S, T3-M, T3-E2 and others). LibreTiny builds it on Beken's ARMINO SDK, not on the BDK used for BK7231.
 
 Features:
 
@@ -18,6 +18,8 @@ Resources:
 - [Tuya T3-U](https://developer.tuya.com/en/docs/iot/T3-U-Module-Datasheet?id=Kdd4pzscwf0il) : module datasheet
 - [Tuya T3-2S](https://developer.tuya.com/en/docs/iot/T3-2S-Module-Datasheet?id=Ke4h1uh9ect1s) : module datasheet
 - [Tuya T3-3S](https://developer.tuya.com/en/docs/iot/T3-3S-Module-Datasheet?id=Kdhkyow9fuplc) : module datasheet
+- [Tuya T3-M](https://developer.tuya.com/en/docs/iot/T3-M-Moudule-Datasheet?id=Ke6h0cjl4ie54) : module datasheet
+- [Tuya T3-E2](https://developer.tuya.com/en/docs/iot/T3-E2-Module-Datasheet?id=Kdirs4kx3uotg) : module datasheet
 
 !!! note
 	Until the port is merged, the ARMINO SDK and its lwIP port are installed from the porting repositories:
