@@ -107,5 +107,6 @@ idle check. Deep sleep (`lt_deep_sleep_*()`) is not supported: in tests, the chi
 The chip makes its core voltage with an internal LDO (e.g. Tuya WXU) or with an internal DC-DC converter (an inductor
 at pin VDD_LX). The firmware and the bootloader must match the board, or the chip stops at boot with
 `Power config conflict!`. The boards default to the LDO; for a board with the DC-DC converter, set
-`board_build.xr806_power = dcdc` in `platformio.ini` (in ESPHome: `power_supply: dcdc` under `xr806:`). This also selects the matching bootloader for the full flash
-image. An OTA update does not change the bootloader.
+`board_build.xr806_power = dcdc` in `platformio.ini` (in ESPHome: `board_build.xr806_power: dcdc` under
+`esphome: platformio_options:`). This also selects the matching bootloader for the full flash image. An OTA update
+does not change the bootloader.
