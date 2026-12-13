@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Union
 
 from ltchiptool.util.dict import merge_dicts
-from platformio.package.meta import PackageItem
+from platformio.package.meta import PackageItem, PackageSpec
 from platformio.platform.base import PlatformBase
 from SCons.Script import DefaultEnvironment, Environment
 
@@ -39,10 +39,14 @@ def env_add_external_library(
     external_libs = env["EXTERNAL_LIBS"]
     lib = ExternalLibrary(**external_libs[name])
     version = platform.versions.get(lib.package, None)
+    if lib.package in platform.repo_versions:
+        # a version in a repository of its own: several copies of the package may share its
+        # version number, so the copy is found by its repository URL
+        spec = PackageSpec(platform.repo_versions[lib.package])
+    else:
+        spec = platform.get_package_spec(lib.package, version)
 
-    package: PackageItem = platform.pm.get_package(
-        platform.get_package_spec(lib.package, version)
-    )
+    package: PackageItem = platform.pm.get_package(spec)
     if not package:
         raise ValueError(
             f"Version '{version}' of library '{name}' ({lib.package}) is not installed"

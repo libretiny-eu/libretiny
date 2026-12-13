@@ -54,6 +54,8 @@ class LibretinyPlatform(PlatformBase):
         super().__init__(manifest_path)
         self.custom_opts = {}
         self.versions = {}
+        # packages whose version names a repository of its own (name -> URL)
+        self.repo_versions = {}
         self.verbose = (
             "-v" in sys.argv
             or "--verbose" in sys.argv
@@ -202,6 +204,12 @@ class LibretinyPlatform(PlatformBase):
             if name not in self.packages:
                 raise ValueError(f"Library '{name}' doesn't exist")
             package = self.packages[name]
+            package["optional"] = False
+            if "://" in version:
+                # a version in a repository of its own, e.g. a fork with a new port
+                package["version"] = version
+                self.repo_versions[name] = version
+                continue
             if "base_url" not in package:
                 if "#" not in package.get("version", ""):
                     click.secho(
@@ -213,7 +221,6 @@ class LibretinyPlatform(PlatformBase):
                 package["base_url"] = package["version"].partition("#")[0]
             if package.get("version_prefix", False):
                 version = "v" + version
-            package["optional"] = False
             package["version"] = package["base_url"] + "#" + version
 
         # store version numbers of all used packages
