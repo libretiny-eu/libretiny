@@ -9,6 +9,9 @@ bool WiFiClass::modePriv(WiFiMode mode, WiFiModeAction sta, WiFiModeAction ap) {
 	if (!__bk_rf_is_init) {
 		LT_DM(WIFI, "Initializing func&app");
 		func_init_extended();
+		// with CFG_INT_WDG_ENABLED off, func_init_extended() powers down the watchdog clock
+		if (lt_wdt_timeout)
+			lt_wdt_enable(lt_wdt_timeout);
 		app_pre_start();
 		// wait for the init_thread to finish its job
 		while (xTaskGetHandle("init_thread")) {

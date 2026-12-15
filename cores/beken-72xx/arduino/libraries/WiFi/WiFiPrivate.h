@@ -28,6 +28,8 @@ extern "C" {
 #include <wpa_supplicant_i.h>
 
 extern void func_init_extended();
+// base/api/lt_wdt.c
+extern uint32_t lt_wdt_timeout;
 extern void app_pre_start();
 extern void bk_wlan_ap_init(network_InitTypeDef_st *inNetworkInitPara);
 
