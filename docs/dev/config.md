@@ -123,6 +123,7 @@ Options for controlling default UART log output.
 - `LT_AUTO_DOWNLOAD_REBOOT` (1) - automatically reboot into "download mode" after detecting a flashing protocol command; [read more](../flashing/tools/adr.md)
 - `LT_BUILD_TIMESTAMP` (`__DATE__ " " __TIME__`) - overrides the compile timestamp logged at boot and returned by `lt_get_build_timestamp()` for deterministic builds; strings need quoting: `-D LT_BUILD_TIMESTAMP='"Jan  1 2024 00:00:00"'`
 - `LT_BK_NOHT_RSSI_THRESHOLD` (-100) - BK72xx only - threshold for disabling HT capability during Wi-Fi connection (RSSI in dBm)
+- `LT_BK_RF_SLEEP_KEEP_MODEM_480M` (1) - BK7231T only - keep the modem 480 MHz clock running while the RF sleeps between DTIM beacons; gating it freezes some devices
 
 ### Family configuration
 
