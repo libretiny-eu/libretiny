@@ -2,6 +2,12 @@
 
 #include "WiFiPrivate.h"
 
+#if CFG_LOW_VOLTAGE_PS
+extern "C" {
+#include <power_save_pub.h>
+}
+#endif
+
 bool WiFiClass::modePriv(WiFiMode mode, WiFiModeAction sta, WiFiModeAction ap) {
 	__wrap_bk_printf_disable();
 	startWifiTask();
@@ -115,6 +121,10 @@ IPAddress WiFiClass::hostByName(const char *hostname) {
 bool WiFiClass::setSleep(bool enable) {
 	LT_DM(WIFI, "WiFi sleep mode %u", enable);
 	if (enable) {
+#if CFG_LOW_VOLTAGE_PS
+		// low voltage builds default to a 30 beacon listen interval (~3 s), which skips DTIM broadcasts
+		power_save_set_listen_int(1);
+#endif
 		// DTIM sleep only: MCU sleep stops the main loop (WDT reset), and with BLE
 		// running it halts the chip for good once the station is stopped
 		bk_wlan_dtim_rf_ps_mode_enable();
