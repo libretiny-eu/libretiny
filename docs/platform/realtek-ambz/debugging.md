@@ -25,7 +25,7 @@ Connect your Realtek board to your Pi, as per [Programming Microcontrollers usin
 
 Check out [RPi BCM2711 GPIOs](https://elinux.org/RPi_BCM2711_GPIOs) to read more about BCM pin mappings.
 
-TL;DR: Install OpenOCD. Conenct A14 to BCM GPIO#11, A15 to BCM GPIO#25. Remember to join GND together. Refer to [boards/](../../../boards/) for pinouts.
+TL;DR: Install OpenOCD. Connect A14 to BCM GPIO#11, A15 to BCM GPIO#25. Remember to join GND together. Refer to [boards/](../../../boards/) for pinouts.
 
 !!! note
 	On Raspberry Pi 4, additional config might be needed:
