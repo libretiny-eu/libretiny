@@ -67,7 +67,7 @@ After linking with the chip, the flasher program will begin writing (or reading)
 If you're getting a `No response received` (or similar) error, this means that:
 
 - the power supply is too weak (read above)
-- you're resetting the chip too quickly, i.e. you resetted it *after* the program started communicating with it
+- you're resetting the chip too quickly, i.e. you reset it *after* the program started communicating with it
 
 ### Partition layout
 
