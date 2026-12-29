@@ -4,9 +4,8 @@
 
 #if LT_RTL8720D
 
-/* ADC - AmebaD: the measurable channels are PB1/PB2/PB3 (AD_4/5/6); the AmebaZ-named
- * AD_1..AD_3 pins are not bonded out on the BW16. Uses the efuse-calibrated
- * ADC_GetVoltage(), one channel at a time. */
+/* ADC - AmebaD: channels are PB4..PB7 (AD_0..AD_3) and PB1..PB3 (AD_4..AD_6); the BW16
+ * bonds out only PB1..PB3. Uses the efuse-calibrated ADC_GetVoltage(), one channel at a time. */
 extern int32_t ADC_GetVoltage(uint32_t chan_data);
 
 static analogin_t lt_adc;
@@ -15,14 +14,26 @@ static PinName lt_adc_pin = NC;
 uint16_t analogReadVoltage(pin_size_t pinNumber) {
 	PinName ad;
 	switch (pinNumber) {
-		case PIN_A0:
-			ad = AD_4; // PB1
+		case 33: // PB1
+			ad = AD_4;
 			break;
-		case PIN_A1:
-			ad = AD_5; // PB2
+		case 34: // PB2
+			ad = AD_5;
 			break;
-		case PIN_A2:
-			ad = AD_6; // PB3
+		case 35: // PB3
+			ad = AD_6;
+			break;
+		case 36: // PB4
+			ad = AD_0;
+			break;
+		case 37: // PB5
+			ad = AD_1;
+			break;
+		case 38: // PB6
+			ad = AD_2;
+			break;
+		case 39: // PB7
+			ad = AD_3;
 			break;
 		default:
 			return 0;

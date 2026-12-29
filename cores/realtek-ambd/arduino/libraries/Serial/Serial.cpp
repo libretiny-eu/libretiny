@@ -39,8 +39,8 @@ void SerialClass::beginPrivate(unsigned long baudrate, uint16_t config) {
 			idx = 2; // LOGUART, brought up by the ROM
 			break;
 		case 1:
-			idx = 1; // UART1 is wired to the BT controller
-			RCC_PeriphClockCmd(APBPeriph_UART1, APBPeriph_UART1_CLOCK, ENABLE);
+			idx = 0; // UART0; UART1 at index 1 is wired to the BT controller
+			RCC_PeriphClockCmd(APBPeriph_UART0, APBPeriph_UART0_CLOCK, ENABLE);
 			break;
 		default:
 			idx = 3; // LP UART on PB1/PB2
