@@ -1,0 +1,22 @@
+{
+	"_base": [
+		"realtek-ambd",
+		"realtek-ambd-8mb"
+	],
+	"build": {
+		"mcu": "rtl8721csm",
+		"variant": "wbrg1"
+	},
+	"name": "WBRG1 Wi-Fi Module",
+	"url": "https://developer.tuya.com/en/docs/iot/wbrg1-module-datasheet?id=Ka015vo8tfztz",
+	"vendor": "Tuya Inc.",
+	"pcb": {
+		"symbol": "WBRG1"
+	},
+	"doc": {
+		"fccid": "2ANDL-WBRG1",
+		"links": {
+			"Vendor page": "https://developer.tuya.com/en/docs/iot/wbrg1-module-datasheet?id=Ka015vo8tfztz"
+		}
+	}
+}
